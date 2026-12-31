@@ -3,11 +3,17 @@ name: Test
 
 on:
   push:
-
+env:
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://20.97.191.108:8080
 jobs:
 
   hello-world:
     runs-on: ubuntu-latest
     steps:
+      - uses: plengauer/opentelemetry-github/actions/instrument/job@13e134771e5f8501f9f6f76170c1d8246d88c1c6
+        with:
+          is_finally_job: true
+          trace_detail_level: medium
       - run: echo hello world
-
+    permissions:
+      actions: read

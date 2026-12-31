@@ -1,0 +1,16 @@
+name: OpenTelemetry
+on:
+  check_suite:
+    types:
+      - completed
+jobs:
+  export:
+    if: github.event.check_suite.app.slug != 'github-actions'
+    runs-on: ubuntu-latest
+    permissions:
+      checks: read
+      actions: read
+    steps:
+      - uses: plengauer/opentelemetry-github/actions/instrument/checksuite@13e134771e5f8501f9f6f76170c1d8246d88c1c6
+        env:
+          OTEL_EXPORTER_OTLP_ENDPOINT: http://20.97.191.108:8080

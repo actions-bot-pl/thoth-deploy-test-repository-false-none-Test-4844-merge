@@ -1,0 +1,21 @@
+name: OpenTelemetry
+on:
+  # zizmor: ignore[dangerous-triggers]
+  workflow_run: # zizmor: ignore[dangerous-triggers] No untrusted code is run.
+    workflows:
+      - Claude
+      - Copilot
+      - Copilot cloud agent
+      - Copilot code review
+      - OpenAI Codex
+    types:
+      - completed
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: plengauer/opentelemetry-github/actions/instrument/workflow@13e134771e5f8501f9f6f76170c1d8246d88c1c6
+        env:
+          OTEL_EXPORTER_OTLP_ENDPOINT: http://20.97.191.108:8080
+    permissions:
+      actions: read
